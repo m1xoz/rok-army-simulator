@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101820">
+<meta name="description" content="대한민국 육군 군 생활을 체험하는 팬메이드 브라우저 시뮬레이터">
+<title>대한민국 육군 시뮬레이터</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1117;--panel:#141e27;--panel2:#1b2934;--line:#344653;--text:#e8eef2;--muted:#9eacb7;--green:#78b88b;--gold:#d7bd75}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1b2a34 0,#0b1117 55%);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:34px 18px 24px;text-align:center;border-bottom:1px solid var(--line);background:#0c141bdc}
+.flag{font-size:32px}h1{margin:7px 0 0;font-size:clamp(24px,5vw,38px);letter-spacing:.04em}header p{color:var(--muted);margin:4px 0}
+main{max-width:980px;margin:22px auto;padding:0 14px 50px}.panel{background:linear-gradient(145deg,var(--panel),#101820);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 12px 35px #0005}
+h2{font-size:19px;margin:0 0 14px}h3{font-size:16px;margin:0 0 7px}.muted,small{color:var(--muted)}label{display:block;color:#c4d0d8;margin:9px 0 5px}
+input,select{width:100%;padding:12px;border-radius:9px;border:1px solid var(--line);background:#0d151c;color:var(--text);font:inherit}
+button{border:1px solid #526574;border-radius:10px;background:#263744;color:white;padding:11px 14px;font:inherit;cursor:pointer;transition:.15s}
+button:hover{filter:brightness(1.18);transform:translateY(-1px)}button:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.primary{background:#315d43;border-color:#5e9b70}.tabs,.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.tabs button.active{background:#42634d;border-color:#8ab99a}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.stat{background:var(--panel2);padding:12px;border-radius:10px}.stat b{display:block;font-size:19px}.bar{height:8px;border-radius:9px;background:#34424c;overflow:hidden;margin-top:7px}.bar i{display:block;height:100%;background:var(--green)}
+.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.card{background:var(--panel2);padding:14px;border:1px solid #344653;border-radius:12px}.card p{color:var(--muted);margin:4px 0 12px}.card button{width:100%}
+.log{padding:12px;background:#0d151c;border-radius:9px;color:#d3dde4;min-height:46px}
+.hidden{display:none!important}.tag{display:inline-block;border:1px solid #587260;color:#a8d5b2;padding:2px 8px;border-radius:20px;font-size:12px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
+@media(max-width:620px){.stats{grid-template-columns:repeat(2,1fr)}.tabs{grid-template-columns:repeat(2,1fr)}.actions{grid-template-columns:1fr}main{padding:0 10px 30px}.panel{padding:14px}}
+</style>
+</head>
+<body>
+<header><div class="flag">🇰🇷</div><h1>대한민국 육군 시뮬레이터</h1><p>REPUBLIC OF KOREA ARMY · MILITARY LIFE SIMULATOR</p><span class="tag">팬메이드 가상 체험 게임</span></header>
+<main>
+<section id="enlist" class="panel">
+<h2>입대 지원서</h2><p class="muted">캐릭터를 만들고 가상의 군 생활을 시작하세요. 진행 상황은 현재 브라우저에 저장됩니다.</p>
+<label for="name">군인 이름 / 닉네임</label><input id="name" maxlength="16" placeholder="예: 홍길동">
+<label for="unit">배치 부대</label><select id="unit"><option>제1보병사단</option><option>제3보병사단</option><option>제5보병사단</option><option>제7보병사단</option><option>제12보병사단</option><option>제21보병사단</option></select>
+<label for="role">희망 보직</label><select id="role"><option>소총수</option><option>통신병</option><option>행정병</option><option>수송병</option><option>의무병</option></select>
+<p><button class="primary" id="start">입대 및 게임 시작</button></p>
+</section>
+<section id="game" class="hidden">
+<div class="panel">
+<div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><h2>부대 상황실</h2><span class="tag">복무 중</span></div>
+<div class="stats">
+<div class="stat"><small>군인</small><b id="pname">-</b></div><div class="stat"><small>계급</small><b id="rank">이등병</b></div>
+<div class="stat"><small>복무 일차</small><b id="day">1일</b></div><div class="stat"><small>경험치</small><b id="xp">0 XP</b></div>
+</div>
+<div class="grid" style="margin-top:10px">
+<div class="stat"><small>체력 <span id="staminaText">100%</span></small><div class="bar"><i id="staminaBar" style="width:100%"></i></div></div>
+<div class="stat"><small>사기 <span id="moraleText">80%</span></small><div class="bar"><i id="moraleBar" style="width:80%;background:var(--gold)"></i></div></div>
+<div class="stat"><small>소속</small><b style="font-size:14px" id="unitText">-</b></div><div class="stat"><small>보직</small><b style="font-size:14px" id="roleText">-</b></div>
+</div>
+</div>
+<nav class="tabs panel" style="padding:10px">
+<button class="active" data-tab="home">상황실</button><button data-tab="training">훈련</button><button data-tab="mission">임무</button><button data-tab="life">병영 생활</button>
+</nav>
+<div id="home" class="panel view"><h2>최근 군 생활 기록</h2><div class="log" id="log">입대 완료!</div><p class="muted">각 메뉴에서 훈련, 임무, 휴식을 선택해 복무 기록을 쌓으세요.</p></div>
+<div id="training" class="panel view hidden"><h2>훈련 프로그램</h2><div class="actions" id="trainingCards"></div></div>
+<div id="mission" class="panel view hidden"><h2>가상 임무</h2><div class="actions" id="missionCards"></div></div>
+<div id="life" class="panel view hidden"><h2>병영 생활</h2><div class="actions">
+<div class="card"><h3>휴식 및 개인 정비</h3><p>체력과 사기를 회복합니다.</p><button class="primary" id="rest">휴식하기</button></div>
+<div class="card"><h3>전우와 친목 활동</h3><p>사기를 높입니다.</p><button id="bond">친목 활동</button></div>
+<div class="card"><h3>다음 날로 이동</h3><p>하루가 지나고 체력이 조금 회복됩니다.</p><button id="nextDay">일과 종료</button></div>
+</div></div>
+<div class="panel"><button id="reset">새 게임 시작</button> <button id="export">세이브 내보내기</button> <button id="import">세이브 가져오기</button><input id="saveFile" type="file" accept="application/json" class="hidden"></div>
+</section>
+</main>
+<footer>본 게임은 대한민국 육군의 공식 서비스가 아닌 팬메이드 가상 시뮬레이터입니다. 실제 군사 작전·부대 정보와 무관합니다.<br>개인 진행 데이터는 이 브라우저에 저장되며 다른 사람과 자동 공유되지 않습니다.</footer>
+<script>
+const KEY="rokArmySimSave_v1";
+const initial=()=>({name:"",unit:"제1보병사단",role:"소총수",day:1,xp:0,stamina:100,morale:80,log:"입대를 기다리는 중.",done:[]});
+let s=initial();
+const $=id=>document.getElementById(id);
+const clamp=n=>Math.max(0,Math.min(100,n));
+function save(){localStorage.setItem(KEY,JSON.stringify(s));}
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.name)s={...initial(),...x};}catch{}}
+function rank(){return ["이등병","일등병","상등병","병장"][Math.min(3,Math.floor(s.xp/100))];}
+function log(t){s.log=t;save();render();}
+function render(){
+$("enlist").classList.toggle("hidden",!!s.name);$("game").classList.toggle("hidden",!s.name);
+if(!s.name)return;
+$("pname").textContent=s.name;$("rank").textContent=rank();$("day").textContent=s.day+"일";$("xp").textContent=s.xp+" XP";
+$("staminaText").textContent=s.stamina+"%";$("moraleText").textContent=s.morale+"%";$("staminaBar").style.width=s.stamina+"%";$("moraleBar").style.width=s.morale+"%";
+$("unitText").textContent=s.unit;$("roleText").textContent=s.role;$("log").textContent=s.log;
+}
+const trainings=[["체력 단련","기초 체력 평가",15,25],["사격 훈련","가상 사격 점수 평가",20,30],["제식 훈련","군 기본자세 및 제식 평가",10,20],["전술 이론 교육","가상 상황 판단 및 이론 평가",5,25]];
+const missions=[["부대 경계 근무","가상 경계 상황 및 보고 절차",10,20],["재난 지원 임무","재난 현장 지원 및 민간인 보호",10,35],["부대 합동 훈련","협동심 및 팀워크 평가",15,40]];
+function cards(target,items,type){$(target).innerHTML=items.map((a,i)=>`<div class="card"><h3>${a[0]}</h3><p>${a[1]}<br>체력 소모 ${a[2]}% · 보상 ${a[3]} XP</p><button data-kind="${type}" data-index="${i}">수행하기</button></div>`).join("");}
+cards("trainingCards",trainings,"training");cards("missionCards",missions,"mission");
+document.addEventListener("click",e=>{
+const b=e.target.closest("button[data-kind]");if(!b)return;
+const arr=b.dataset.kind==="training"?trainings:missions,a=arr[+b.dataset.index];
+if(s.stamina<a[2]){alert("체력이 부족합니다. 먼저 휴식하세요.");return;}
+s.stamina=clamp(s.stamina-a[2]);s.xp+=a[3];s.morale=clamp(s.morale+3);log(`${a[0]} 완료! 경험치 ${a[3]} 획득.`);
+});
+document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".view").forEach(x=>x.classList.toggle("hidden",x.id!==b.dataset.tab));}));
+$("start").onclick=()=>{const n=$("name").value.trim();if(!n){alert("이름을 입력하세요.");return;}s={...initial(),name:n,unit:$("unit").value,role:$("role").value,log:"입대 완료! 신병교육대에 입소했습니다."};save();render();};
+$("rest").onclick=()=>{s.stamina=clamp(s.stamina+35);s.morale=clamp(s.morale+10);log("휴식 완료. 체력과 사기가 회복되었습니다.");};
+$("bond").onclick=()=>{s.morale=clamp(s.morale+15);log("전우들과 친목 활동을 진행했습니다.");};
+$("nextDay").onclick=()=>{s.day++;s.stamina=clamp(s.stamina+20);s.morale=clamp(s.morale-2);log("하루가 종료되었습니다. 새로운 일과가 시작됩니다.");};
+$("reset").onclick=()=>{if(confirm("현재 저장된 게임을 초기화할까요?")){s=initial();save();render();}};
+$("export").onclick=()=>{const blob=new Blob([JSON.stringify(s,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="rok-army-save.json";a.click();URL.revokeObjectURL(a.href);};
+$("import").onclick=()=>$("saveFile").click();
+$("saveFile").onchange=async e=>{try{const f=e.target.files[0],x=JSON.parse(await f.text());if(!x.name||typeof x.xp!=="number")throw Error();s={...initial(),...x};save();render();alert("세이브를 불러왔습니다.");}catch{alert("올바른 세이브 파일이 아닙니다.");}};
+load();render();
+</script>
+</body></html>
